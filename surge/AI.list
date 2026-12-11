@@ -1,41 +1,69 @@
+# AI 服务规则
+# 说明：AI 服务相关域名，分流至 AI 代理组（主配置中须置于 Google 与 Twitter 规则之前：Gemini 域名在 Google 列表内，grok.com 也在 Twitter 列表内）
+# 来源：自维护
 
-DOMAIN,browser-intake-datadoghq.com
-DOMAIN,chat.openai.com.cdn.cloudflare.net
-DOMAIN,openai-api.arkoselabs.com
-DOMAIN,openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net
-DOMAIN,openaicomproductionae4b.blob.core.windows.net
-DOMAIN,production-openaicom-storage.azureedge.net
-DOMAIN,static.cloudflareinsights.com
-DOMAIN-SUFFIX,ai.com
-DOMAIN-SUFFIX,algolia.net
-DOMAIN-SUFFIX,api.statsig.com
-DOMAIN-SUFFIX,auth0.com
-DOMAIN-SUFFIX,chatgpt.com
-DOMAIN-SUFFIX,chatgpt.livekit.cloud
-DOMAIN-SUFFIX,client-api.arkoselabs.com
-DOMAIN-SUFFIX,events.statsigapi.net
-DOMAIN-SUFFIX,featuregates.org
-DOMAIN-SUFFIX,host.livekit.cloud
-DOMAIN-SUFFIX,identrust.com
-DOMAIN-SUFFIX,intercom.io
-DOMAIN-SUFFIX,intercomcdn.com
-DOMAIN-SUFFIX,launchdarkly.com
-DOMAIN-SUFFIX,oaistatic.com
-DOMAIN-SUFFIX,oaiusercontent.com
-DOMAIN-SUFFIX,observeit.net
-DOMAIN-SUFFIX,openai.com
-DOMAIN-SUFFIX,openaiapi-site.azureedge.net
-DOMAIN-SUFFIX,openaicom.imgix.net
-DOMAIN-SUFFIX,segment.io
-DOMAIN-SUFFIX,sentry.io
-DOMAIN-SUFFIX,stripe.com
-DOMAIN-SUFFIX,turn.livekit.cloud
-DOMAIN-KEYWORD,openai
-IP-CIDR,24.199.123.28/32,no-resolve
-IP-CIDR,64.23.132.171/32,no-resolve
-IP-ASN,20473,no-resolve
-DOMAIN-SUFFIX,gemini.google.com
-DOMAIN-SUFFIX,proactivebackend-pa.googleapis.com
-DOMAIN-SUFFIX,anthropic.com
-DOMAIN-SUFFIX,copilot.microsoft.com
+# ===== Claude (Anthropic) =====
+DOMAIN-SUFFIX, anthropic.com
+DOMAIN-SUFFIX, claude.ai
+DOMAIN-SUFFIX, claude.com
+DOMAIN-SUFFIX, claudeusercontent.com
+DOMAIN-SUFFIX, clau.de
+DOMAIN-SUFFIX, claudemcpclient.com
+DOMAIN-SUFFIX, claudemcpcontent.com
 
+# 登录与站点资源（精确匹配，避免把 Auth0、Bunny CDN、Cloudflare 整体送入 AI）
+DOMAIN, anthropic.auth0.com
+DOMAIN, anthropic-com.ghost.io
+DOMAIN, servd-anthropic-website.b-cdn.net
+DOMAIN, anthropic.com.cdn.cloudflare.net
+
+# Claude 网页与 Claude Code 日志上报（精确端点，避免把整个 Datadog 送入 AI）
+DOMAIN, browser-intake-us5-datadoghq.com
+DOMAIN, http-intake.logs.us5.datadoghq.com
+
+# Anthropic 自有网段（ARIN：AS399358）；父级 RULE-SET 统一使用 no-resolve
+IP-CIDR, 160.79.104.0/21
+IP-CIDR6, 2607:6bc0::/32
+
+# ===== OpenAI =====
+DOMAIN-SUFFIX, openai.com
+DOMAIN-SUFFIX, chatgpt.com
+DOMAIN-SUFFIX, oaistatic.com
+DOMAIN-SUFFIX, oaiusercontent.com
+DOMAIN-SUFFIX, openaiapi-site.azureedge.net
+DOMAIN-SUFFIX, chatgpt.livekit.cloud
+DOMAIN-SUFFIX, sora.com
+DOMAIN, openai-api.arkoselabs.com
+
+# ===== Google Gemini =====
+DOMAIN, aistudio.google.com
+DOMAIN, generativelanguage.googleapis.com
+DOMAIN, makersuite.google.com
+DOMAIN, ai.google.dev
+DOMAIN, alkalimakersuite-pa.clients6.google.com
+DOMAIN, proactivebackend-pa.googleapis.com
+DOMAIN-SUFFIX, gemini.google.com
+DOMAIN-SUFFIX, gemini.google
+DOMAIN-SUFFIX, notebooklm.google.com
+DOMAIN-SUFFIX, notebooklm.google
+
+# ===== Grok (xAI) =====
+DOMAIN-SUFFIX, grok.com
+DOMAIN-SUFFIX, grokusercontent.com
+DOMAIN-SUFFIX, grokcli.io
+DOMAIN-SUFFIX, x.ai
+
+# ===== Perplexity =====
+DOMAIN-SUFFIX, perplexity.ai
+DOMAIN-SUFFIX, perplexity.com
+DOMAIN-SUFFIX, pplx.ai
+DOMAIN, pplx-res.cloudinary.com
+DOMAIN, ppl-ai-file-upload.s3.amazonaws.com
+
+# ===== OpenRouter =====
+DOMAIN-SUFFIX, openrouter.ai
+
+# ===== Cursor =====
+# API、Agent、遥测与登录鉴权（api2/api3/api5/gcpp/metrics 等均在 cursor.sh 下，api.cursor.com 与账号页在 cursor.com）；扩展市场 cursorapi.com 与更新包 cursor-cdn.com 留在通用代理，避免大流量占用专线
+DOMAIN-SUFFIX, cursor.sh
+DOMAIN-SUFFIX, cursor.com
